@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArcDesk — Portfolio</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.10.0/dist/ethers.umd.min.js"></script>
+  <script defer src="shared.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark"><img src="cool-icon-32211.png" alt="icon"></div><div><h1>ArcDesk</h1><p>Arc Testnet stablecoin dashboard</p></div></div>
+      <div class="nav"><a data-nav="dashboard" href="dashboard.html">Dashboard</a><a class="active" data-nav="portfolio" href="portfolio.html">Portfolio</a><a data-nav="activity" href="activity.html">Activity</a></div>
+      <div class="sidebar-card"><div class="label">Network</div><div class="value" id="networkName">Arc Testnet</div><div class="sub">RPC: https://rpc.testnet.arc.network<br />Chain ID: 5042002<br />Currency: USDC</div></div>
+      <div class="sidebar-card"><div class="label">Need testnet USDC?</div><div class="value">Use the faucet</div><div class="sub">Fund your wallet before sending or testing gas on Arc Testnet.</div><div class="link-row"><a class="link-chip" href="https://faucet.circle.com/" target="_blank" rel="noreferrer">Open faucet</a><a class="link-chip" href="https://testnet.arcscan.app" target="_blank" rel="noreferrer">Explorer</a></div></div>
+      <div class="sidebar-card"><div class="label">Wallet</div><div class="value" id="connectionState">Not connected</div><div class="sub" id="connectionHint">Connect MetaMask and switch to Arc Testnet.</div></div>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <div class="title-block"><h2>Portfolio</h2><p>A cleaner view of holdings, allocation, and value at a glance.</p></div>
+        <div class="wallet-wrap">
+          <div class="pill" id="walletPill"><span class="dot" id="walletDot"></span><span id="walletLabel">Wallet disconnected</span></div>
+          <div class="wallet-menu" id="walletMenu"><button class="btn secondary menu-item" id="copyBtn">Copy address</button><button class="btn danger menu-item" id="disconnectBtn">Disconnect</button></div>
+          <button class="btn" id="connectBtn">Connect MetaMask</button>
+          <button class="btn secondary" id="switchBtn">Switch to Arc</button>
+          <button class="btn secondary" id="refreshBtn">Refresh</button>
+        </div>
+      </div>
+      <div class="network-banner" id="networkBanner">You are not on Arc Testnet yet. Click <strong>Switch to Arc</strong> to continue.</div>
+
+      <section class="portfolio-hero">
+        <div class="card hero-card">
+          <div class="title-block" style="margin-bottom:16px"><h2 style="font-size:1.55rem">Net worth & allocation</h2><p>Balances update from your wallet and are shown in a more readable format.</p></div>
+          <div class="portfolio-hero-grid" id="portfolioSummary"></div>
+        </div>
+      </section>
+
+      <section class="main-grid">
+        <div class="card panel">
+          <h3>Holdings</h3>
+          <p class="desc">A clearer breakdown of every asset in the wallet.</p>
+          <div class="holdings-table" id="holdingsList"></div>
+        </div>
+        <div class="card panel">
+          <h3>Portfolio health</h3>
+          <p class="desc">A simple breakdown of concentration and balance.</p>
+          <div class="insight-grid">
+            <div class="mini-stat"><div class="kicker">Largest position</div><div class="value" id="largestPosition">—</div></div>
+            <div class="mini-stat"><div class="kicker">Stablecoin share</div><div class="value" id="stableShare">0%</div></div>
+            <div class="mini-stat"><div class="kicker">Total assets</div><div class="value" id="assetCount">3</div></div>
+          </div>
+          <div class="info-grid" style="margin-top:14px">
+            <div class="mini-box"><div class="kicker">Portfolio note</div><div class="value">Designed for quick testnet checks</div><div class="sub">You can compare native USDC, USDC ERC-20, and EURC without leaving the page.</div></div>
+            <div class="mini-box"><div class="kicker">Fast actions</div><div class="value">Connect, switch, refresh</div><div class="sub">Use the buttons above to stay on the right network and keep balances current.</div></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

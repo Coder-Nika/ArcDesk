@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArcDesk — Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.10.0/dist/ethers.umd.min.js"></script>
+  <script defer src="shared.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark"><img src="cool-icon-32211.png" alt="icon"></div>
+        <div><h1>ArcDesk</h1><p>Arc Testnet stablecoin dashboard</p></div>
+      </div>
+      <div class="nav">
+        <a class="active" data-nav="dashboard" href="dashboard.html">Dashboard</a>
+        <a data-nav="portfolio" href="portfolio.html">Portfolio</a>
+        <a data-nav="activity" href="activity.html">Activity</a>
+      </div>
+      <div class="sidebar-card"><div class="label">Network</div><div class="value" id="networkName">Arc Testnet</div><div class="sub">RPC: https://rpc.testnet.arc.network<br />Chain ID: 5042002<br />Currency: USDC</div></div>
+      <div class="sidebar-card"><div class="label">Need testnet USDC?</div><div class="value">Use the faucet</div><div class="sub">Fund your wallet before sending or testing gas on Arc Testnet.</div><div class="link-row"><a class="link-chip" href="https://faucet.circle.com/" target="_blank" rel="noreferrer">Open faucet</a><a class="link-chip" href="https://testnet.arcscan.app" target="_blank" rel="noreferrer">Explorer</a></div></div>
+      <div class="sidebar-card"><div class="label">Wallet</div><div class="value" id="connectionState">Not connected</div><div class="sub" id="connectionHint">Connect MetaMask and switch to Arc Testnet.</div></div>
+    </aside>
+
+    <main class="content">
+      <div class="topbar">
+        <div class="title-block"><h2>Arc Testnet dashboard</h2><p>Track balances, view pegs, and send USDC or EURC on Arc.</p></div>
+        <div class="wallet-wrap">
+          <div class="pill" id="walletPill"><span class="dot" id="walletDot"></span><span id="walletLabel">Wallet disconnected</span></div>
+          <div class="wallet-menu" id="walletMenu"><button class="btn secondary menu-item" id="copyBtn">Copy address</button><button class="btn danger menu-item" id="disconnectBtn">Disconnect</button></div>
+          <button class="btn" id="connectBtn">Connect MetaMask</button>
+          <button class="btn secondary" id="switchBtn">Switch to Arc</button>
+          <button class="btn secondary" id="refreshBtn">Refresh</button>
+          <a class="btn warning" href="https://faucet.circle.com/" target="_blank" rel="noreferrer">Get USDC</a>
+        </div>
+      </div>
+      <div class="network-banner" id="networkBanner">You are not on Arc Testnet yet. Click <strong>Switch to Arc</strong> to continue.</div>
+      <section class="grid stats">
+        <div class="card stat"><div class="kicker">Portfolio value</div><div class="big" id="portfolioValue">$0.00</div><div class="small">Estimated value of native USDC, USDC ERC-20, and EURC on this wallet.</div></div>
+        <div class="card stat"><div class="kicker">Native USDC balance</div><div class="big" id="nativeBalance">0.0000 USDC</div><div class="small" id="nativeValue">Native gas token on Arc Testnet (18 decimals).</div></div>
+        <div class="card stat"><div class="kicker">USDC ERC-20 balance</div><div class="big" id="usdcBalance">0.0000 USDC</div><div class="small">ERC-20 interface at 0x3600…0000 (6 decimals).</div></div>
+        <div class="card stat"><div class="kicker">EURC balance</div><div class="big" id="eurcBalance">0.0000 EURC</div><div class="small">Stablecoin balance on Arc Testnet.</div></div>
+      </section>
+
+      <section class="main-grid">
+        <div class="card panel" id="transferPanel">
+          <h3>Send tokens</h3>
+          <p class="desc">This version is built for Arc Testnet. It uses the native USDC gas model, reads the official Arc testnet token contracts, and sends ERC-20 transfers directly through MetaMask.</p>
+          <div class="field"><label>Token</label><div class="control"><select id="tokenSelect"><option value="USDC">USDC</option><option value="EURC">EURC</option></select><span style="color: var(--muted);">Arc testnet</span></div></div>
+          <div class="field"><label>Recipient address</label><div class="control"><input id="recipient" type="text" placeholder="0x..." /></div></div>
+          <div class="field"><label>Amount</label><div class="control"><input id="amount" type="number" min="0" step="any" placeholder="0.0" /></div></div>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;"><button class="btn success" id="sendBtn">Send</button><button class="btn secondary" id="fillMaxBtn">Use max</button></div>
+        </div>  
+        <div class="grid" style="height:stretch;">
+          <div class="card panel"><h3>Arc reference</h3><p class="desc">Quick links and contract references for the testnet setup.</p><div class="info-grid"><div class="mini-box"><div class="kicker">USDC ERC-20 interface</div><div class="value">0x3600000000000000000000000000000000000000</div><div class="sub">Optional ERC-20 interface for interacting with the native USDC balance.</div></div><div class="mini-box"><div class="kicker">EURC contract</div><div class="value">0x89B50855Aa3bE2F677cD6303Cec089B5F319D72a</div><div class="sub">Arc testnet EURC contract, 6 decimals.</div></div><div class="mini-box"><div class="kicker">Add network manually</div><div class="value">Arc Testnet</div><div class="sub">RPC: https://rpc.testnet.arc.network · Chain ID: 5042002 · Explorer: testnet.arcscan.app</div></div></div></div>
+        </div>
+      </section>
+      <section class="card activity" id="activityPanel"><h3>Recent activity</h3><p class="desc">A local session log of wallet, network, and transfer actions.</p><ul id="activityLog"><li><span>Waiting for first action.</span><span>—</span></li></ul></section>
+    </main>
+  </div>
+</body>
+</html>
